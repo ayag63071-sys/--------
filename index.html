@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>✨ اختبار صعوبات التعلم ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(145deg, #e8e0f0 0%, #d5cce0 40%, #eae3f2 100%);
+            position: relative;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(145deg, #1a1428 0%, #2a1f3a 40%, #1f1830 100%);
+        }
+
+        body.dark-mode .quiz-wrapper {
+            background: rgba(30, 20, 50, 0.25);
+            border-color: rgba(255, 255, 255, 0.03);
+        }
+
+        body.dark-mode .header-title h1 {
+            color: #b0a0c8;
+        }
+
+        body.dark-mode .q-text {
+            color: #c4b5d8;
+        }
+
+        body.dark-mode .q-num {
+            color: #8b7aaa;
+            border-color: rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-mode .option-item {
+            color: #b0a0c8;
+        }
+
+        body.dark-mode .option-item label {
+            color: #b0a0c8;
+        }
+
+        body.dark-mode .option-item input[type="radio"] {
+            border-color: #6b5a8a;
+        }
+
+        body.dark-mode .subhead {
+            color: #8b7aaa;
+        }
+
+        body.dark-mode .footer-stats {
+            color: #8b7aaa;
+        }
+
+        body.dark-mode .btn-check-q {
+            color: #b0a0c8;
+            border-color: rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-mode .reset-btn {
+            color: #8b7aaa;
+        }
+
+        body.dark-mode .feedback.correct {
+            color: #8ab8a0;
+        }
+
+        body.dark-mode .feedback.wrong {
+            color: #b08a8a;
+        }
+
+        body.dark-mode .floating-answer {
+            background: rgba(30, 20, 50, 0.2);
+            border-color: rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-mode .floating-answer.correct-float {
+            color: #8ab8a0;
+        }
+
+        body.dark-mode .floating-answer.wrong-float {
+            color: #b08a8a;
+        }
+
+        body.dark-mode .progress-dot {
+            color: #8b7aaa;
+            border-color: rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-mode .progress-dot.done {
+            color: #8ab8a0;
+            border-color: rgba(160, 200, 180, 0.06);
+        }
+
+        body.dark-mode .progress-dot.wrong-dot {
+            color: #b08a8a;
+            border-color: rgba(200, 170, 170, 0.04);
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-animation .circle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatCircle 30s infinite ease-in-out;
+        }
+
+        .bg-animation .circle:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(200, 180, 230, 0.06) 0%, transparent 70%);
+            animation-delay: 0s;
+        }
+
+        .bg-animation .circle:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            right: -150px;
+            background: radial-gradient(circle, rgba(180, 160, 210, 0.05) 0%, transparent 70%);
+            animation-delay: -8s;
+        }
+
+        .bg-animation .circle:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            top: 30%;
+            left: 60%;
+            background: radial-gradient(circle, rgba(190, 170, 220, 0.04) 0%, transparent 70%);
+            animation-delay: -15s;
+        }
+
+        .bg-animation .circle:nth-child(4) {
+            width: 200px;
+            height: 200px;
+            top: 15%;
+            left: 15%;
+            background: radial-gradient(circle, rgba(210, 190, 240, 0.03) 0%, transparent 70%);
+            animation-delay: -22s;
+        }
+
+        @keyframes floatCircle {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.05); }
+            50% { transform: translate(-20px, 30px) scale(0.95); }
+            75% { transform: translate(40px, 20px) scale(1.02); }
+        }
+
+        .quiz-wrapper {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 70px;
+            padding: 2.5rem 2.5rem 2.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 40px 100px rgba(80, 60, 120, 0.04),
+                0 10px 40px rgba(80, 60, 120, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 0.3rem;
+        }
+
+        .header-title h1 {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 200;
+            font-size: 2.8rem;
+            letter-spacing: 8px;
+            color: #4a3a6a;
+            text-shadow: 0 0 50px rgba(140, 120, 180, 0.03);
+            animation: glowPulse 5s infinite ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            transition: color 0.5s ease;
+        }
+
+        .header-title h1 i {
+            color: #8b7aaa;
+            font-size: 2rem;
+            animation: sparkle 6s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 40px rgba(140, 120, 180, 0.02); }
+            50% { text-shadow: 0 0 80px rgba(140, 120, 180, 0.06), 0 0 120px rgba(140, 120, 180, 0.02); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.2; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.5; transform: scale(1.05) rotate(5deg); }
+        }
+
+        .subhead {
+            text-align: center;
+            font-weight: 200;
+            color: #8b7aaa;
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            margin: 0.2rem auto 1.8rem;
+            background: rgba(180, 160, 210, 0.03);
+            padding: 0.3rem 2.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            border: 1px solid rgba(180, 160, 210, 0.02);
+            transition: color 0.5s ease;
+        }
+
+        /* Top bar with theme toggle */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-toggle {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 200;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid rgba(180, 160, 210, 0.03);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: rgba(180, 160, 210, 0.01);
+            color: #8b7aaa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(180, 160, 210, 0.02);
+            border-color: rgba(180, 160, 210, 0.03);
+        }
+
+        .theme-toggle i {
+            opacity: 0.3;
+            font-size: 0.8rem;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .progress-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(180, 160, 210, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 200;
+            color: #8b7aaa;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.5s ease;
+        }
+
+        .progress-dot.done {
+            border-color: rgba(160, 200, 180, 0.08);
+            background: rgba(160, 200, 180, 0.02);
+            color: #6a8a7a;
+        }
+
+        .progress-dot.wrong-dot {
+            border-color: rgba(200, 170, 170, 0.06);
+            background: rgba(200, 170, 170, 0.02);
+            color: #8a6a6a;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 1.8rem 2rem 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .question-card.correct-highlight {
+            border-color: rgba(160, 200, 180, 0.04);
+            background: rgba(160, 200, 180, 0.01);
+        }
+
+        .question-card.wrong-highlight {
+            border-color: rgba(200, 170, 170, 0.03);
+            background: rgba(200, 170, 170, 0.005);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 1rem;
+        }
+
+        .q-num {
+            font-weight: 200;
+            font-size: 0.65rem;
+            color: #6a5a8a;
+            background: rgba(180, 160, 210, 0.02);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            border: 1px solid rgba(180, 160, 210, 0.02);
+            flex-shrink: 0;
+            transition: color 0.5s ease;
+        }
+
+        .q-text {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: #3a2a5a;
+            line-height: 1.7;
+            letter-spacing: 0.5px;
+            transition: color 0.5s ease;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(180, 160, 210, 0.01);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #4a3a6a;
+        }
+
+        .option-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(180, 160, 210, 0.02);
+        }
+
+        .option-item input[type="radio"] {
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 1.5px solid #b0a0c8;
+            outline: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .option-item input[type="radio"]:checked {
+            border-color: #8b7aaa;
+            background: #8b7aaa;
+            box-shadow: 0 0 0 2px rgba(180, 160, 210, 0.02);
+        }
+
+        .option-item input[type="radio"]:checked::after {
+            content: "";
+            display: block;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            margin: 3px auto;
+        }
+
+        .option-item input[type="radio"]:disabled {
+            opacity: 0.15;
+            cursor: not-allowed;
+        }
+
+        .option-item label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: #4a3a6a;
+            transition: color 0.5s ease;
+        }
+
+        .option-item label.disabled-label {
+            cursor: not-allowed;
+            opacity: 0.25;
+        }
+
+        .question-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-check-q {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 200;
+            padding: 0.5rem 2.2rem;
+            border-radius: 60px;
+            border: 1px solid rgba(180, 160, 210, 0.03);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            background: rgba(180, 160, 210, 0.01);
+            color: #5a4a7a;
+            position: relative;
+            overflow: hidden;
+            animation: btnGlow 5s infinite ease-in-out;
+        }
+
+        .btn-check-q::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(180, 160, 210, 0.015) 0%, transparent 70%);
+            animation: btnShine 10s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes btnGlow {
+            0%, 100% { 
+                box-shadow: 0 0 40px rgba(180, 160, 210, 0.005);
+                border-color: rgba(180, 160, 210, 0.03);
+            }
+            50% { 
+                box-shadow: 0 0 80px rgba(180, 160, 210, 0.02), 0 0 160px rgba(180, 160, 210, 0.005);
+                border-color: rgba(180, 160, 210, 0.04);
+            }
+        }
+
+        @keyframes btnShine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn-check-q:hover {
+            background: rgba(180, 160, 210, 0.02);
+            border-color: rgba(180, 160, 210, 0.04);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 0 60px rgba(180, 160, 210, 0.01);
+        }
+
+        .btn-check-q:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check-q:disabled {
+            opacity: 0.15;
+            cursor: not-allowed;
+            transform: none !important;
+            animation: none !important;
+        }
+
+        .btn-check-q i {
+            opacity: 0.2;
+            font-size: 0.9rem;
+        }
+
+        .feedback {
+            padding: 0.4rem 1.6rem;
+            border-radius: 30px;
+            font-weight: 200;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: all 0.5s ease;
+        }
+
+        .feedback.correct {
+            display: flex;
+            background: rgba(160, 200, 180, 0.03);
+            color: #5a8a7a;
+            border-right: 2px solid rgba(160, 200, 180, 0.04);
+            animation: feedbackPop 0.6s ease;
+        }
+
+        .feedback.wrong {
+            display: flex;
+            background: rgba(200, 170, 170, 0.02);
+            color: #8a6a6a;
+            border-right: 2px solid rgba(200, 170, 170, 0.03);
+            animation: feedbackPop 0.6s ease;
+        }
+
+        .feedback i {
+            font-size: 1rem;
+            opacity: 0.3;
+        }
+
+        @keyframes feedbackPop {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .floating-answer {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 60px;
+            padding: 1rem 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 
+                0 20px 60px rgba(80, 60, 120, 0.03),
+                0 0 80px rgba(180, 160, 210, 0.02);
+            animation: floatAnswer 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-align: center;
+            max-width: 90%;
+            min-width: 300px;
+            transition: all 0.5s ease;
+        }
+
+        .floating-answer.show {
+            display: block;
+        }
+
+        .floating-answer.correct-float {
+            border-color: rgba(160, 200, 180, 0.06);
+            color: #5a8a7a;
+        }
+
+        .floating-answer.wrong-float {
+            border-color: rgba(200, 170, 170, 0.05);
+            color: #8a6a6a;
+        }
+
+        .floating-answer .answer-icon {
+            font-size: 1.2rem;
+            opacity: 0.3;
+            margin-left: 12px;
+        }
+
+        .floating-answer .answer-text {
+            font-weight: 200;
+            font-size: 1.1rem;
+        }
+
+        .floating-answer .answer-detail {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            margin-top: 4px;
+            font-weight: 200;
+        }
+
+        @keyframes floatAnswer {
+            0% { opacity: 0; transform: translateX(-50%) translateY(-30px) scale(0.9); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+        }
+
+        .footer-stats {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 0.8rem;
+            border-radius: 60px;
+            font-weight: 200;
+            color: #7a6a9a;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(180, 160, 210, 0.005);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            transition: color 0.5s ease;
+        }
+
+        .footer-stats span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-stats i {
+            opacity: 0.1;
+        }
+
+        .reset-btn {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 200;
+            padding: 0.3rem 2rem;
+            border-radius: 60px;
+            border: 1px solid rgba(180, 160, 210, 0.01);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: transparent;
+            color: #8b7aaa;
+        }
+
+        .reset-btn:hover {
+            background: rgba(180, 160, 210, 0.01);
+            border-color: rgba(180, 160, 210, 0.02);
+        }
+
+        @media (max-width: 650px) {
+            .quiz-wrapper {
+                padding: 1.8rem 1.2rem;
+                border-radius: 40px;
+            }
+            .header-title h1 {
+                font-size: 1.8rem;
+                letter-spacing: 4px;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .question-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-check-q {
+                justify-content: center;
+                padding: 0.6rem 1.5rem;
+            }
+            .feedback {
+                justify-content: center;
+            }
+            .footer-stats {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .floating-answer {
+                min-width: auto;
+                padding: 0.8rem 1.5rem;
+                top: 10px;
+                font-size: 0.9rem;
+            }
+            .top-bar {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-answer" id="floatingAnswer">
+    <div>
+        <span class="answer-icon" id="floatIcon"><i class="fas fa-check-circle"></i></span>
+        <span class="answer-text" id="floatText">صحيح! ✓</span>
+    </div>
+    <div class="answer-detail" id="floatDetail"></div>
+</div>
+
+<div class="bg-animation">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<div class="quiz-wrapper">
+    <div class="top-bar">
+        <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon" id="themeIcon"></i>
+            <span id="themeText">فاتح</span>
+        </button>
+    </div>
+
+    <div class="header-title">
+        <h1>
+            <i class="fas fa-star"></i>
+            اختبار التعلم
+            <i class="fas fa-star"></i>
+        </h1>
+        <div style="text-align: center;">
+            <span class="subhead"><i class="fas fa-book" style="opacity:0.08;"></i> صعوبات التعلم <i class="fas fa-pen" style="opacity:0.05;"></i></span>
+        </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <div id="questionsContainer"></div>
+
+    <div class="footer-stats">
+        <span><i class="fas fa-check-circle"></i> صحيح: <strong id="correctCount">0</strong></span>
+        <span><i class="fas fa-times-circle"></i> خطأ: <strong id="wrongCount">0</strong></span>
+        <span><i class="fas fa-hourglass-half"></i> متبقي: <strong id="remainingCount">10</strong></span>
+        <button class="reset-btn" id="resetBtn"><i class="fas fa-redo" style="opacity:0.1;"></i> إعادة</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const questions = [
+            { id: 1, text: "يتألف البرنامج التربوي الفردي من حيث الإعداد والتطبيق إلى:", options: ["جزء واحد", "جزءين", "ثلاثة أجزاء", "أربعة أجزاء"], correct: 3 },
+            { id: 2, text: "يريد المعلم أن يتأكد من أن الطفل يتذكر الحروف الهجائية بالترتيب يسمى هذا الإجراء بالتهيئة:", options: ["الانتقائية", "التقويمية", "الانتقائية (مكرر)", "التتابعية"], correct: 3 },
+            { id: 3, text: "طفل لديه تشتت انتباه أفضل إجراء سلوكي للتعامل معه هو:", options: ["العقاب", "تكلفة الاستجابة", "العقاب الطبية", "التعزيز"], correct: 3 },
+            { id: 4, text: "هم الأطفال الذي يتصرفون بعدم الطاعة والفوضى ويتشاجرون مع الآخرين، يصفون:", options: ["اضطرابات الشخصية", "اضطرابات التصرف", "عدم النضج", "الجنوح"], correct: 1 },
+            { id: 5, text: "ظهر مصطلح صعوبات التعلم عام:", options: ["1960 م", "1961 م", "1962 م", "1963 م"], correct: 3 },
+            { id: 6, text: "أن يستطيع الطالب قياس مساحة غرفة المنزل فذلك يعني أنه وصل لمرحلة:", options: ["الاتقان", "التعليم", "التقويم", "المرونة"], correct: 0 },
+            { id: 7, text: "وحدة قياس السمع هي:", options: ["الديسبل", "لوحة سنل", "بيركس", "الأرزيك"], correct: 0 },
+            { id: 8, text: "يتفق طلاب بطء التعلم وطلاب صعوبات التعلم وطلاب التأخر الدراسي في:", options: ["دكتوراه أعلى من 90 درجة", "المهارات الاجتماعية", "ضعف في المهارات اليومية", "التحقق من المهارات العادية"], correct: 2 },
+            { id: 9, text: "انتقاء المهارات التي تواجه الطالب، يقصد به:", options: ["الإدراك", "الانتباه", "التركيز", "الاحتفاظ"], correct: 0 },
+            { id: 10, text: "عندما يكسب معلم صعوبات التعلم طبيعة تربوية فردية لطلاب لديه صعوبة في الرياضيات، فإنه يتوجب عليه ترتيب الأهداف بالتسلسل الآتي:", options: ["قراءة الأعداد، كتابتها، مقارنتها، تركيبها", "مقارنة الأعداد، ترتيبها، قراءتها، كتابتها", "قراءة الأعداد، مقارنتها، كتابتها، ترتيبها", "مقارنة الأعداد، قراءتها، كتابتها، تركيبها"], correct: 0 }
+        ];
+
+        const explanations = {
+            1: "يتكون البرنامج التربوي الفردي (IEP) من أربعة أجزاء رئيسية: التقييم، تحديد الأهداف، تحديد الخدمات والوسائل، والتقويم والمتابعة.",
+            2: "التهيئة التتابعية تعني تقديم المهارة وفق تسلسل محدد (كالترتيب الهجائي)، ليتعلم الطفل الربط بين العناصر حسب موقعها في السلسلة.",
+            3: "التعزيز (الإيجابي) هو الإجراء الأكثر فعالية لتحسين الانتباه، كمكافأة الطفل عند التركيز لفترة معينة. العقاب قد يزيد القلق وتشتت الانتباه.",
+            4: "هذه الأعراض (عدم الطاعة، الفوضى، التشاجر) تميز اضطراب التصرف (Conduct Disorder). أما اضطرابات الشخصية فتظهر في مراحل لاحقة.",
+            5: "صاغ المصطلح رسميًا صموئيل كيرك في مؤتمر عام 1963 في شيكاغو، لوصف فئة من الأطفال يعانون من صعوبات أكاديمية محددة دون إعاقة عقلية أو حركية.",
+            6: "قياس مساحة الغرفة يتطلب تطبيقًا عمليًا لمهارة رياضية بدقة، وهذا يدل على وصول الطالب إلى مرحلة الإتقان (Mastery).",
+            7: "الديسبل (dB) هي الوحدة المستخدمة لقياس شدة الصوت ودرجة السمع. لوحة سنل تستخدم لقياس حدة البصر.",
+            8: "هذه الفئات الثلاث تشترك في مواجهة صعوبات في المهارات الحياتية اليومية (كالتنظيم، إدارة الوقت، الاعتماد على النفس).",
+            9: "انتقاء أو تمييز المهارات المناسبة للطالب يعني الإدراك (فهم الموقف وتحليل ما يحتاجه الطالب من مهارات).",
+            10: "التسلسل المنطقي لتعليم الأعداد في صعوبات التعلم: قراءة الأعداد (تمييز الرمز) ← كتابتها (إنتاج الرمز) ← مقارنتها (أكبر/أصغر) ← تركيبها (تكوين أعداد من منازل مختلفة)."
+        };
+
+        const container = document.getElementById('questionsContainer');
+        const progressBar = document.getElementById('progressBar');
+        const correctCountEl = document.getElementById('correctCount');
+        const wrongCountEl = document.getElementById('wrongCount');
+        const remainingCountEl = document.getElementById('remainingCount');
+        const resetBtn = document.getElementById('resetBtn');
+        const floatingAnswer = document.getElementById('floatingAnswer');
+        const floatIcon = document.getElementById('floatIcon');
+        const floatText = document.getElementById('floatText');
+        const floatDetail = document.getElementById('floatDetail');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        let questionStatus = new Array(questions.length).fill(null);
+        let selected = new Array(questions.length).fill(-1);
+        let feedbackElements = [];
+        let floatTimeout = null;
+        let isDark = false;
+
+        // Theme toggle
+        themeToggle.addEventListener('click', function() {
+            isDark = !isDark;
+            document.body.classList.toggle('dark-mode', isDark);
+            if (isDark) {
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'غامق';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'فاتح';
+            }
+        });
+
+        function showFloatingAnswer(isCorrect, correctAnswer, explanation) {
+            if (floatTimeout) {
+                clearTimeout(floatTimeout);
+                floatingAnswer.classList.remove('show', 'correct-float', 'wrong-float');
+            }
+
+            if (isCorrect) {
+                floatIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                floatText.textContent = '✅ صحيح! ✓';
+                floatingAnswer.className = 'floating-answer correct-float';
+                floatDetail.textContent = `✨ الإجابة الصحيحة: “${correctAnswer}” — ${explanation}`;
+            } else {
+                floatIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                floatText.textContent = '❌ خطأ! ✗';
+                floatingAnswer.className = 'floating-answer wrong-float';
+                floatDetail.textContent = `📖 الإجابة الصحيحة: “${correctAnswer}” — ${explanation}`;
+            }
+
+            floatingAnswer.classList.add('show');
+
+            floatTimeout = setTimeout(() => {
+                floatingAnswer.classList.remove('show');
+                floatTimeout = null;
+            }, 7000);
+        }
+
+        function renderProgress() {
+            progressBar.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                dot.textContent = q.id;
+                if (questionStatus[idx] === 'correct') {
+                    dot.classList.add('done');
+                } else if (questionStatus[idx] === 'wrong') {
+                    dot.classList.add('wrong-dot');
+                }
+                progressBar.appendChild(dot);
+            });
+        }
+
+        function updateStats() {
+            const correct = questionStatus.filter(s => s === 'correct').length;
+            const wrong = questionStatus.filter(s => s === 'wrong').length;
+            const remaining = questionStatus.filter(s => s === null).length;
+            correctCountEl.textContent = correct;
+            wrongCountEl.textContent = wrong;
+            remainingCountEl.textContent = remaining;
+        }
+
+        function renderQuestions() {
+            container.innerHTML = '';
+            feedbackElements = [];
+            questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `qCard_${idx}`;
+
+                const header = document.createElement('div');
+                header.className = 'q-header';
+                const numSpan = document.createElement('span');
+                numSpan.className = 'q-num';
+                numSpan.textContent = q.id;
+                const qText = document.createElement('span');
+                qText.className = 'q-text';
+                qText.textContent = q.text;
+                header.appendChild(numSpan);
+                header.appendChild(qText);
+                card.appendChild(header);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options-grid';
+
+                q.options.forEach((opt, optIdx) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option-item';
+
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `q${q.id}`;
+                    radio.value = optIdx;
+                    radio.id = `q${q.id}_opt${optIdx}`;
+                    if (selected[idx] === optIdx) radio.checked = true;
+
+                    if (questionStatus[idx] !== null) {
+                        radio.disabled = true;
+                    }
+
+                    radio.addEventListener('change', function() {
+                        if (this.checked && questionStatus[idx] === null) {
+                            selected[idx] = optIdx;
+                            const fb = feedbackElements[idx];
+                            if (fb) {
+                                fb.style.display = 'none';
+                                fb.className = 'feedback';
+                            }
+                        }
+                    });
+
+                    const label = document.createElement('label');
+                    label.htmlFor = `q${q.id}_opt${optIdx}`;
+                    label.textContent = opt;
+                    if (questionStatus[idx] !== null) {
+                        label.className = 'disabled-label';
+                    }
+
+                    optionDiv.appendChild(radio);
+                    optionDiv.appendChild(label);
+                    optionsDiv.appendChild(optionDiv);
+                });
+
+                card.appendChild(optionsDiv);
+
+                const fb = document.createElement('div');
+                fb.className = 'feedback';
+                fb.id = `feedback_${idx}`;
+                card.appendChild(fb);
+                feedbackElements.push(fb);
+
+                const actions = document.createElement('div');
+                actions.className = 'question-actions';
+
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'btn-check-q';
+                checkBtn.innerHTML = `<i class="fas fa-check-circle"></i> CHECK`;
+                checkBtn.id = `checkBtn_${idx}`;
+                if (questionStatus[idx] !== null) {
+                    checkBtn.disabled = true;
+                }
+
+                checkBtn.addEventListener('click', function() {
+                    if (questionStatus[idx] !== null) return;
+                    if (selected[idx] === -1) {
+                        fb.className = 'feedback wrong';
+                        fb.innerHTML = `<i class="fas fa-exclamation-circle"></i> ⚠️ اختر إجابة أولاً`;
+                        fb.style.display = 'flex';
+                        return;
+                    }
+
+                    const isCorrect = (selected[idx] === q.correct);
+                    const correctText = q.options[q.correct];
+                    const explanation = explanations[q.id] || "راجع المفهوم وحاول مرة أخرى.";
+
+                    if (isCorrect) {
+                        questionStatus[idx] = 'correct';
+                        fb.className = 'feedback correct';
+                        fb.innerHTML = `<i class="fas fa-check-circle"></i> ✅ إجابة صحيحة!`;
+                        fb.style.display = 'flex';
+                        card.classList.add('correct-highlight');
+                        const radios = card.querySelectorAll('input[type="radio"]');
+                        radios.forEach(r => r.disabled = true);
+                        const labels = card.querySelectorAll('label');
+                        labels.forEach(l => l.className = 'disabled-label');
+                        checkBtn.disabled = true;
+                        showFloatingAnswer(true, correctText, explanation);
+                    } else {
+                        questionStatus[idx] = 'wrong';
+                        fb.className = 'feedback wrong';
+                        fb.innerHTML = `<i class="fas fa-times-circle"></i> ❌ الإجابة الصحيحة: “${correctText}”`;
+                        fb.style.display = 'flex';
+                        card.classList.add('wrong-highlight');
+                        const radios = card.querySelectorAll('input[type="radio"]');
+                        radios.forEach(r => r.disabled = true);
+                        const labels = card.querySelectorAll('label');
+                        labels.forEach(l => l.className = 'disabled-label');
+                        checkBtn.disabled = true;
+                        showFloatingAnswer(false, correctText, explanation);
+                    }
+
+                    renderProgress();
+                    updateStats();
+                });
+
+                actions.appendChild(checkBtn);
+                actions.appendChild(fb);
+                card.appendChild(actions);
+
+                if (questionStatus[idx] === 'correct') {
+                    fb.className = 'feedback correct';
+                    fb.innerHTML = `<i class="fas fa-check-circle"></i> ✅ إجابة صحيحة!`;
+                    fb.style.display = 'flex';
+                    card.classList.add('correct-highlight');
+                } else if (questionStatus[idx] === 'wrong') {
+                    fb.className = 'feedback wrong';
+                    const correctText = q.options[q.correct];
+                    fb.innerHTML = `<i class="fas fa-times-circle"></i> ❌ الإجابة الصحيحة: “${correctText}”`;
+                    fb.style.display = 'flex';
+                    card.classList.add('wrong-highlight');
+                }
+
+                container.appendChild(card);
+            });
+
+            renderProgress();
+            updateStats();
+        }
+
+        function resetAll() {
+            if (floatTimeout) {
+                clearTimeout(floatTimeout);
+                floatTimeout = null;
+                floatingAnswer.classList.remove('show');
+            }
+            questionStatus.fill(null);
+            selected.fill(-1);
+            renderQuestions();
+        }
+
+        renderQuestions();
+        resetBtn.addEventListener('click', resetAll);
+    })();
+</script>
+</body>
+</html>
